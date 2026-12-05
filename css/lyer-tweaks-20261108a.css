@@ -1,0 +1,74 @@
+/* lyerhost tweaks 2026-11-07: lighter overlay, globe glow */
+body.hx-pc-globe-panel #main-body{background-image:linear-gradient(rgba(2,8,22,.34),rgba(2,8,22,.56)),url('/templates/aethertech-cloud/img/aether-deep-space.webp')!important;}
+body.hx-pc-globe-panel #main-body::before{background:radial-gradient(ellipse 70% 60% at 45% 50%,transparent,rgba(1,5,15,.38) 92%)!important;}
+body.hx-pc-globe-panel .pc-globe-col{position:relative;}
+body.hx-pc-globe-panel .pc-globe-col::before{content:"";position:absolute;left:50%;top:52%;width:min(125%,900px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(70,145,255,.16) 0,rgba(45,110,240,.08) 30%,rgba(30,80,200,.03) 48%,transparent 64%);animation:lyer-glow 9s ease-in-out infinite alternate;}
+body.hx-pc-globe-panel .pc-globe-panel{position:relative;z-index:1;}
+body.hx-pc-globe-panel .pc-globe{filter:drop-shadow(0 0 38px rgba(80,155,255,.38)) drop-shadow(0 22px 44px rgba(0,0,0,.45))!important;}
+@keyframes lyer-glow{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.hx-pc-globe-panel .pc-globe-col::before{animation:none}}
+body.hx-pc-globe-panel .pc-stage{overflow-x:clip!important;overflow-y:visible!important;}
+body.hx-pc-globe-panel .pc-globe-panel::after{display:none!important;}
+body.hx-pc-globe-panel .pc-globe-col::before{display:none!important;}
+body.hx-pc-globe-panel .pc-globe{filter:none!important;}
+body.hx-ac-console .ac-globe{filter:none!important;background:transparent!important;}
+/* DataTables pagination: one pill per button */
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) ul.pagination{display:flex!important;gap:8px!important;align-items:center!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) ul.pagination > li.paginate_button.page-item{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;height:auto!important;border-radius:0!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item > a.page-link{min-width:38px!important;height:36px!important;padding:0 16px!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:999px!important;border:1px solid rgba(135,187,255,.28)!important;background:rgba(6,20,45,.72)!important;color:#d3e4fa!important;font-size:13px!important;line-height:1!important;box-shadow:none!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item:not(.disabled):not(.active) > a.page-link:hover{background:rgba(61,127,235,.28)!important;border-color:rgba(135,187,255,.5)!important;color:#fff!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item.active > a.page-link{padding:0!important;width:36px!important;min-width:36px!important;background:linear-gradient(180deg,#468cff,#2563eb)!important;border-color:transparent!important;color:#fff!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item.disabled > a.page-link{opacity:.45!important;cursor:default!important;}
+/* inset the info / length / filter / pagination rows inside the card */
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_info{padding:14px 0 0 18px!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_length{padding-left:18px!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_filter{padding:10px 12px 0 0!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_paginate{padding:0 14px 14px 0!important;}
+/* single card: outer .table-container is just a wrapper; the DataTables wrapper is the card */
+html body div.table-container:has(> .dataTables_wrapper){padding:0!important;border:0!important;background:none!important;background-image:none!important;box-shadow:none!important;}
+/* breadcrumb bar: same starfield (fixed, so it lines up with #main-body) instead of a solid band */
+html body nav.master-breadcrumb{background:linear-gradient(rgba(2,8,22,.55),rgba(2,8,22,.55)),url('/templates/aethertech-cloud/img/aether-deep-space.webp') center center/cover fixed!important;border-bottom:0!important;box-shadow:none!important;}
+html body nav.master-breadcrumb .breadcrumb{background:transparent!important;}
+html body nav.master-breadcrumb .breadcrumb-item,html body nav.master-breadcrumb .breadcrumb-item a{color:#a9c1df!important;}
+html body nav.master-breadcrumb .breadcrumb-item a:hover{color:#fff!important;}
+html body nav.master-breadcrumb .breadcrumb-item.active{color:#eaf3ff!important;}
+html body nav.master-breadcrumb .breadcrumb-item + .breadcrumb-item::before{color:#5f7da3!important;}
+/* DataTables search box: magnifier icon + placeholder colour */
+html body :is(#tableInvoicesList_filter,#tableTicketsList_filter,#tableServicesList_filter,#tableDomainsList_filter,#tableQuotesList_filter,#tableEmailsList_filter,#tableBillableItemsList_filter) input[type=search]{padding-left:38px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239fb6d5' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important;background-size:16px!important;}
+html body :is(#tableInvoicesList_filter,#tableTicketsList_filter,#tableServicesList_filter,#tableDomainsList_filter,#tableQuotesList_filter,#tableEmailsList_filter,#tableBillableItemsList_filter) input[type=search]::placeholder{color:#7f98b8!important;opacity:1;}
+/* Product Center: top-align columns so the sticky globe works while the product list grows */
+@media (min-width:961px){
+html body.hx-pc-globe-panel .pc-stage{align-items:start!important;}
+html body.hx-pc-globe-panel .pc-globe-col{position:sticky!important;top:80px!important;align-self:start!important;}
+}
+/* Mass Payment page */
+html body:has(form.lyer-masspay){background:#020713!important;color:#dbeafe!important;}
+html body:has(form.lyer-masspay) #main-body{min-height:calc(100vh - 58px);background:linear-gradient(rgba(2,8,22,.46),rgba(2,8,22,.69)),url('/templates/aethertech-cloud/img/aether-deep-space.webp') center center/cover fixed!important;}
+html body:has(form.lyer-masspay) #main-body .primary-content{background:transparent!important;}
+html body form.lyer-masspay{max-width:980px;margin:24px auto 48px;}
+html body form.lyer-masspay .card{background:linear-gradient(145deg,rgba(15,35,68,.84),rgba(5,16,35,.86))!important;border:1px solid rgba(135,187,255,.2)!important;border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 46px rgba(0,0,0,.28)!important;color:#eaf3ff!important;backdrop-filter:blur(14px);overflow:hidden;}
+html body form.lyer-masspay .card-body{padding:28px 30px!important;background:transparent!important;}
+html body form.lyer-masspay .card-header{background:transparent!important;border-bottom:1px solid rgba(135,187,255,.14)!important;padding:20px 30px!important;}
+html body form.lyer-masspay .card-title,html body form.lyer-masspay h3{color:#f4f8ff!important;font-weight:700!important;}
+html body form.lyer-masspay .card-body > .card-title{font-size:26px!important;margin-bottom:8px!important;}
+html body form.lyer-masspay .card-header .card-title{font-size:18px!important;}
+html body form.lyer-masspay .text-muted,html body form.lyer-masspay .col-form-label{color:#9fb6d5!important;}
+html body form.lyer-masspay .table{margin:20px 0 0!important;background:transparent!important;color:#dbeafe!important;border-collapse:separate;border-spacing:0;border:1px solid rgba(135,187,255,.16);border-radius:14px;overflow:hidden;}
+html body form.lyer-masspay .table thead th{background:rgba(54,122,229,.16)!important;color:#a9c1df!important;border:0!important;font-size:12px!important;letter-spacing:.06em;text-transform:uppercase;font-weight:600!important;padding:14px 20px!important;}
+html body form.lyer-masspay .table td{background:transparent!important;color:#dbeafe!important;border-top:1px solid rgba(135,187,255,.1)!important;padding:13px 20px!important;font-size:14px!important;vertical-align:middle;}
+html body form.lyer-masspay .table th:last-child,html body form.lyer-masspay .table td:last-child{width:200px;text-align:right!important;white-space:nowrap;}
+html body form.lyer-masspay .table td.bg-default{background:rgba(255,255,255,.035)!important;color:#f4f8ff!important;}
+html body form.lyer-masspay .table td.bg-default:last-child{text-align:left!important;}
+html body form.lyer-masspay .masspay-invoice-detail td:first-child{padding-left:36px!important;color:#c3d6ee!important;}
+html body form.lyer-masspay .masspay-total td{background:rgba(1,8,22,.35)!important;border-top:1px solid rgba(135,187,255,.12)!important;color:#9fb6d5!important;}
+html body form.lyer-masspay .masspay-total td:last-child{color:#eaf3ff!important;font-weight:600;}
+html body form.lyer-masspay .masspay-total:last-child td{border-top:1px solid rgba(135,187,255,.28)!important;font-size:16px!important;padding-top:16px!important;padding-bottom:16px!important;}
+html body form.lyer-masspay .masspay-total:last-child td:first-child{color:#eaf3ff!important;font-weight:600;}
+html body form.lyer-masspay .masspay-total:last-child td:last-child{color:#7fb5ff!important;font-weight:700;}
+html body form.lyer-masspay .row{margin-top:22px;}
+html body form.lyer-masspay .row > div{flex:0 0 100%!important;max-width:520px!important;margin:0 auto!important;}
+html body form.lyer-masspay fieldset > .col-md-12{padding:0!important;}
+html body form.lyer-masspay .custom-select,html body form.lyer-masspay select.form-control{background-color:rgba(1,10,26,.78)!important;border:1px solid rgba(130,181,255,.25)!important;color:#eaf3ff!important;border-radius:12px!important;height:46px!important;}
+html body form.lyer-masspay #btnMassPayMakePayment{height:48px;border-radius:999px!important;border:0!important;background:linear-gradient(180deg,#468cff,#2563eb)!important;color:#fff!important;font-weight:600;box-shadow:0 10px 28px rgba(37,99,235,.35)!important;}
+html body form.lyer-masspay #btnMassPayMakePayment:hover{filter:brightness(1.08);}
+@media (max-width:640px){html body form.lyer-masspay .card-body,html body form.lyer-masspay .card-header{padding-left:18px!important;padding-right:18px!important;} html body form.lyer-masspay .table th:last-child,html body form.lyer-masspay .table td:last-child{width:auto;}}

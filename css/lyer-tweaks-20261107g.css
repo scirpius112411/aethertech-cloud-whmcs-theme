@@ -1,0 +1,26 @@
+/* lyerhost tweaks 2026-11-07: lighter overlay, globe glow */
+body.hx-pc-globe-panel #main-body{background-image:linear-gradient(rgba(2,8,22,.34),rgba(2,8,22,.56)),url('/templates/aethertech-cloud/img/aether-deep-space.webp')!important;}
+body.hx-pc-globe-panel #main-body::before{background:radial-gradient(ellipse 70% 60% at 45% 50%,transparent,rgba(1,5,15,.38) 92%)!important;}
+body.hx-pc-globe-panel .pc-globe-col{position:relative;}
+body.hx-pc-globe-panel .pc-globe-col::before{content:"";position:absolute;left:50%;top:52%;width:min(125%,900px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(70,145,255,.16) 0,rgba(45,110,240,.08) 30%,rgba(30,80,200,.03) 48%,transparent 64%);animation:lyer-glow 9s ease-in-out infinite alternate;}
+body.hx-pc-globe-panel .pc-globe-panel{position:relative;z-index:1;}
+body.hx-pc-globe-panel .pc-globe{filter:drop-shadow(0 0 38px rgba(80,155,255,.38)) drop-shadow(0 22px 44px rgba(0,0,0,.45))!important;}
+@keyframes lyer-glow{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.hx-pc-globe-panel .pc-globe-col::before{animation:none}}
+body.hx-pc-globe-panel .pc-stage{overflow-x:clip!important;overflow-y:visible!important;}
+body.hx-pc-globe-panel .pc-globe-panel::after{display:none!important;}
+body.hx-pc-globe-panel .pc-globe-col::before{display:none!important;}
+body.hx-pc-globe-panel .pc-globe{filter:none!important;}
+body.hx-ac-console .ac-globe{filter:none!important;background:transparent!important;}
+/* DataTables pagination: one pill per button */
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) ul.pagination{display:flex!important;gap:8px!important;align-items:center!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) ul.pagination > li.paginate_button.page-item{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;height:auto!important;border-radius:0!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item > a.page-link{min-width:38px!important;height:36px!important;padding:0 16px!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:999px!important;border:1px solid rgba(135,187,255,.28)!important;background:rgba(6,20,45,.72)!important;color:#d3e4fa!important;font-size:13px!important;line-height:1!important;box-shadow:none!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item:not(.disabled):not(.active) > a.page-link:hover{background:rgba(61,127,235,.28)!important;border-color:rgba(135,187,255,.5)!important;color:#fff!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item.active > a.page-link{padding:0!important;width:36px!important;min-width:36px!important;background:linear-gradient(180deg,#468cff,#2563eb)!important;border-color:transparent!important;color:#fff!important;}
+html body :is(#tableInvoicesList_paginate,#tableTicketsList_paginate,#tableServicesList_paginate,#tableDomainsList_paginate,#tableQuotesList_paginate,#tableEmailsList_paginate,#tableBillableItemsList_paginate) li.page-item.disabled > a.page-link{opacity:.45!important;cursor:default!important;}
+/* inset the info / length / filter / pagination rows inside the card */
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_info{padding:14px 0 0 18px!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_length{padding-left:18px!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_filter{padding:10px 12px 0 0!important;}
+html body :is(#tableInvoicesList_wrapper,#tableTicketsList_wrapper,#tableServicesList_wrapper,#tableDomainsList_wrapper,#tableQuotesList_wrapper,#tableEmailsList_wrapper,#tableBillableItemsList_wrapper) .dataTables_paginate{padding:0 14px 14px 0!important;}

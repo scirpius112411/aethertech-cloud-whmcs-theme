@@ -1,0 +1,4 @@
+*.bak*
+*.zip
+fonts/PingFang*
+.DS_Store

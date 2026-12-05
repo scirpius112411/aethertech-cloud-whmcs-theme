@@ -1,0 +1,47 @@
+/* Homepage cloud movement: architecture stays in the static background;
+   only transparent cloud banks move at different depths. */
+body:has(.home) .home-cloud-motion {
+    position: fixed;
+    z-index: 0;
+    top: 56px;
+    left: -12vw;
+    width: 124vw;
+    height: calc(100vh - 56px);
+    min-height: 640px;
+    pointer-events: none;
+    background: url('/templates/aethertech-cloud/img/lyer-cloud-motion-v1.webp') center bottom / cover no-repeat;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+body:has(.home) .home-cloud-motion--far {
+    opacity: .08;
+    filter: blur(1.3px) saturate(.90);
+    animation: at-home-cloud-far 154s ease-in-out infinite alternate;
+}
+body:has(.home) .home-cloud-motion--near {
+    opacity: .04;
+    left: -24vw;
+    width: 148vw;
+    background-size: 112% auto;
+    background-position: center 108%;
+    filter: blur(3.5px) saturate(.82);
+    animation: at-home-cloud-near 92s ease-in-out infinite alternate;
+}
+@keyframes at-home-cloud-far {
+    0%   { transform: translate3d(-5.5%, .8%, 0) scale(1.025); }
+    52%  { transform: translate3d(1.5%, -1.0%, 0) scale(1.06); }
+    100% { transform: translate3d(7.5%, .4%, 0) scale(1.04); }
+}
+@keyframes at-home-cloud-near {
+    0%   { transform: translate3d(7%, 1.6%, 0) scale(1.06); }
+    48%  { transform: translate3d(-1%, -.8%, 0) scale(1.13); }
+    100% { transform: translate3d(-9%, 1.2%, 0) scale(1.09); }
+}
+body.at-home-cloud-paused .home-cloud-motion { animation-play-state: paused; }
+@media (max-width: 768px) {
+    body:has(.home) .home-cloud-motion--far { opacity: .06; }
+    body:has(.home) .home-cloud-motion--near { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body:has(.home) .home-cloud-motion { animation: none; }
+}

@@ -1,0 +1,93 @@
+/* Loaded after the theme sheet so Standard Cart configuration never falls back
+   to the framework's white surfaces. Scope is intentionally limited. */
+#order-standard_cart #frmConfigureProduct .product-info,
+#order-standard_cart #frmConfigureProduct .field-container,
+#order-standard_cart #frmConfigureProduct .product-configurable-options,
+#order-standard_cart #frmConfigureProduct .panel,
+#order-standard_cart #frmConfigureProduct .panel-addon,
+#order-standard_cart #frmConfigureProduct .well,
+#order-standard_cart #frmConfigureProduct .alert:not(.alert-danger),
+#order-standard_cart #frmConfigureProduct #productAddonsContainer,
+#order-standard_cart .secondary-cart-sidebar .order-summary,
+#order-standard_cart .secondary-cart-sidebar .summary-container {
+  color: #e8f3ff !important;
+  background-color: rgba(7, 25, 56, .84) !important;
+  background-image: linear-gradient(135deg, rgba(37, 84, 147, .38), rgba(5, 15, 37, .74)) !important;
+  border: 1px solid rgba(148, 205, 255, .34) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.17), 0 18px 48px rgba(0,0,0,.34) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
+  backdrop-filter: blur(20px) saturate(1.4) !important;
+}
+
+#order-standard_cart #frmConfigureProduct .product-info,
+#order-standard_cart #frmConfigureProduct .field-container,
+#order-standard_cart #frmConfigureProduct .product-configurable-options { padding: 20px 22px !important; margin-bottom: 18px !important; }
+#order-standard_cart #frmConfigureProduct .product-info .product-title { color: #fff !important; font-weight: 700 !important; }
+#order-standard_cart #frmConfigureProduct .product-info p,
+#order-standard_cart #frmConfigureProduct p,
+#order-standard_cart #frmConfigureProduct label,
+#order-standard_cart #frmConfigureProduct .help-block,
+#order-standard_cart #frmConfigureProduct .field-help-text { color: #c9ddf6 !important; }
+
+#order-standard_cart #frmConfigureProduct input:not([type="checkbox"]):not([type="radio"]),
+#order-standard_cart #frmConfigureProduct select,
+#order-standard_cart #frmConfigureProduct textarea {
+  color: #f4f9ff !important;
+  background: rgba(1, 11, 29, .74) !important;
+  border: 1px solid rgba(153, 210, 255, .39) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.32) !important;
+}
+#order-standard_cart #frmConfigureProduct input::placeholder,
+#order-standard_cart #frmConfigureProduct textarea::placeholder { color: #9db8d8 !important; }
+#order-standard_cart #frmConfigureProduct option { color: #edf6ff !important; background: #0a1d3c !important; }
+
+#order-standard_cart #frmConfigureProduct .sub-heading { height: auto !important; border: 0 !important; text-align: left !important; margin: 24px 0 10px !important; }
+#order-standard_cart #frmConfigureProduct .sub-heading span { position: static !important; padding: 0 !important; color: #eef7ff !important; background: none !important; font-weight: 700 !important; }
+
+#order-standard_cart .secondary-cart-sidebar .order-summary { overflow: hidden !important; padding: 0 !important; }
+#order-standard_cart .secondary-cart-sidebar .order-summary h2 { color: #f5faff !important; background: rgba(92, 161, 255, .17) !important; border-bottom: 1px solid rgba(166, 214, 255, .25) !important; }
+#order-standard_cart .secondary-cart-sidebar .summary-container { border: 0 !important; border-radius: 0 !important; }
+#order-standard_cart .secondary-cart-sidebar .summary-container,
+#order-standard_cart .secondary-cart-sidebar .summary-container * { color: #d8e9fb !important; }
+#order-standard_cart .secondary-cart-sidebar .btn,
+#order-standard_cart #frmConfigureProduct .btn { border-radius: 999px !important; }
+
+@media (max-width: 767px) {
+  #order-standard_cart #frmConfigureProduct .product-info,
+  #order-standard_cart #frmConfigureProduct .field-container,
+  #order-standard_cart #frmConfigureProduct .product-configurable-options { padding: 16px !important; border-radius: 15px !important; }
+}
+
+/* Checkout account chooser — it is a separate Standard Cart component from
+   product configuration, so it receives its own glass surface and state. */
+#order-standard_cart #containerExistingAccountSelect .account {
+  color: #dcecff !important;
+  background-color: rgba(7, 25, 56, .84) !important;
+  background-image: linear-gradient(135deg, rgba(37, 84, 147, .34), rgba(5, 15, 37, .76)) !important;
+  border: 1px solid rgba(148, 205, 255, .32) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 14px 36px rgba(0,0,0,.28) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.35) !important;
+  backdrop-filter: blur(20px) saturate(1.35) !important;
+}
+#order-standard_cart #containerExistingAccountSelect .account.active {
+  background-color: rgba(20, 67, 130, .84) !important;
+  background-image: linear-gradient(135deg, rgba(61, 140, 255, .31), rgba(6, 27, 65, .82)) !important;
+  border-color: rgba(115, 187, 255, .88) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 0 1px rgba(79, 157, 255, .20), 0 16px 40px rgba(0,0,0,.31) !important;
+}
+#order-standard_cart #containerExistingAccountSelect .account label,
+#order-standard_cart #containerExistingAccountSelect .account .address,
+#order-standard_cart #containerExistingAccountSelect .account strong,
+#order-standard_cart #containerExistingAccountSelect .account .small {
+  color: #e8f3ff !important;
+}
+#order-standard_cart #containerExistingAccountSelect .account .small { color: #b9d0eb !important; }
+#order-standard_cart #containerExistingAccountSelect .account .label-info {
+  color: #d8ecff !important;
+  background: rgba(63, 139, 255, .20) !important;
+  border: 1px solid rgba(138, 202, 255, .26) !important;
+  border-radius: 999px !important;
+}

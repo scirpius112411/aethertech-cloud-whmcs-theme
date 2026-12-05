@@ -1,0 +1,13 @@
+/* lyerhost tweaks 2026-11-07: lighter overlay, globe glow */
+body.hx-pc-globe-panel #main-body{background-image:linear-gradient(rgba(2,8,22,.34),rgba(2,8,22,.56)),url('/templates/aethertech-cloud/img/aether-deep-space.webp')!important;}
+body.hx-pc-globe-panel #main-body::before{background:radial-gradient(ellipse 70% 60% at 45% 50%,transparent,rgba(1,5,15,.38) 92%)!important;}
+body.hx-pc-globe-panel .pc-globe-col{position:relative;}
+body.hx-pc-globe-panel .pc-globe-col::before{content:"";position:absolute;left:50%;top:52%;width:min(125%,900px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(70,145,255,.16) 0,rgba(45,110,240,.08) 30%,rgba(30,80,200,.03) 48%,transparent 64%);animation:lyer-glow 9s ease-in-out infinite alternate;}
+body.hx-pc-globe-panel .pc-globe-panel{position:relative;z-index:1;}
+body.hx-pc-globe-panel .pc-globe{filter:drop-shadow(0 0 38px rgba(80,155,255,.38)) drop-shadow(0 22px 44px rgba(0,0,0,.45))!important;}
+@keyframes lyer-glow{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.hx-pc-globe-panel .pc-globe-col::before{animation:none}}
+body.hx-pc-globe-panel .pc-stage{overflow-x:clip!important;overflow-y:visible!important;}
+body.hx-pc-globe-panel .pc-globe-panel::after{display:none!important;}
+body.hx-pc-globe-panel .pc-globe-col::before{display:none!important;}
+body.hx-pc-globe-panel .pc-globe{filter:none!important;}

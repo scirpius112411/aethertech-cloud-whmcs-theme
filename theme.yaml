@@ -1,0 +1,9 @@
+# AetherTech Theme
+# Independent client-area shell + Product Center (Phase 1).
+# Child theme of the WHMCS "twenty-one" parent so uncustomised templates and
+# assets are inherited automatically (and stay update-safe).
+name: "AetherTech Cloud"
+author: "AetherTech"
+description: "AetherTech Cloud client area shell, adapted for LyerHost high-performance KVM servers."
+config:
+  parent: twenty-one

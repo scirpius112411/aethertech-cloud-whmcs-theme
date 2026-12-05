@@ -1,0 +1,11 @@
+[
+  {"id":"HK-HKG-01","name":" Hong Kong · HK-1 zone","city":"Hong Kong","country":"China","latitude":22.3193,"longitude":114.1694,"status":"online","latency":38,"types":["LXD","NAT"],"route":"hongkong","products":["HK-256","HK-512","HK-free","HK-1024"]},
+  {"id":"JP-TYO-01","name":" Tokyo · JP1 Residential NAT","city":"Tokyo","country":"Japan","latitude":35.6762,"longitude":139.6503,"status":"online","latency":54,"types":["NAT","LXD"],"route":"jp-nat","products":["JP-NAT"]},
+  {"id":"JP-TYO-02","name":" Tokyo · JP2","city":"Tokyo","country":"Japan","latitude":35.6762,"longitude":139.6503,"status":"online","latency":49,"types":["LXD"],"route":"jp2","products":["JP2-LXD"]},
+  {"id":"SG-SIN-01","name":" Singapore · SG1","city":"Singapore","country":"Singapore","latitude":1.3521,"longitude":103.8198,"status":"online","latency":67,"types":["LXD","NAT"],"route":"sg1","products":["SG1-LXD"]},
+  {"id":"SG-SIN-02","name":" Singapore · SG2","city":"Singapore","country":"Singapore","latitude":1.3521,"longitude":103.8198,"status":"limited","latency":72,"types":["LXD"],"route":"sg2","products":["SG2-LXD"]},
+  {"id":"KR-SEL-01","name":" Seoul · KR1","city":"Seoul","country":"South Korea","latitude":37.5665,"longitude":126.978,"status":"online","latency":58,"types":["LXD","NAT"],"route":"kr1","products":["KR1-LXD"]},
+  {"id":"FR-MRS-01","name":" Marseille · FR1","city":"Marseille","country":"France","latitude":43.2965,"longitude":5.3698,"status":"online","latency":183,"types":["LXD"],"route":"fr-marseille","products":["FR-MRS-LXD"]},
+  {"id":"FR-PAR-02","name":" Paris · FR2 KVM","city":"Paris","country":"France","latitude":48.8566,"longitude":2.3522,"status":"online","latency":176,"types":["KVM"],"route":"fr-k-v-m","products":["FR2-KVM"]},
+  {"id":"ZA-JNB-01","name":" Johannesburg · ZA","city":"Johannesburg","country":"South Africa","latitude":-26.2041,"longitude":28.0473,"status":"limited","latency":246,"types":["LXD"],"route":"south-africa","products":["ZA-LXD"]}
+]
